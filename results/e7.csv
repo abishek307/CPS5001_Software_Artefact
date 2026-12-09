@@ -1,0 +1,9 @@
+experiment,variant,size,unit,mean,sd,ci95,trials
+e7,treemap_index,1000,us/query,0.958450,0.148909,0.106516,10
+e7,full_scan,1000,us/query,82.767143,4.193272,3.878270,7
+e7,treemap_index,10000,us/query,1.198150,0.095840,0.068555,10
+e7,full_scan,10000,us/query,175.054286,32.699443,30.243031,7
+e7,treemap_index,100000,us/query,8.710150,2.248658,1.608481,10
+e7,full_scan,100000,us/query,4305.763571,318.563489,294.632702,7
+e7,treemap_index,1000000,us/query,13.006500,0.923535,0.660611,10
+e7,full_scan,1000000,us/query,31112.239286,228.519960,211.353327,7

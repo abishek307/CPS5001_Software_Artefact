@@ -1,0 +1,5 @@
+experiment,variant,size,unit,mean,sd,ci95,trials
+sim,fairshare_60_days,72000,ms,66.746100,3.113496,7.734978,3
+sim,fairshare_60_days,192000,ms,224.892433,9.625092,23.911984,3
+sim,fairshare_60_days,480000,ms,582.371433,23.801170,59.130156,3
+sim,fairshare_60_days,1152000,ms,1571.668100,11.780828,29.267561,3

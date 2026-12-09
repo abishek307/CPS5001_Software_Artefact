@@ -1,0 +1,118 @@
+
+== PAIRED simulation differences vs FCFS (lost sales, percentage points; 10 seeds)
+PriorityGreedy                 scarcity 0.5: FCFS-PriorityGreedy = 0.852 ±0.194 pp  (6.2% relative)  p=3.7e-06
+PriorityGreedy                 scarcity 0.6: FCFS-PriorityGreedy = 0.605 ±0.130 pp  (5.9% relative)  p=2.4e-06
+PriorityGreedy                 scarcity 0.7: FCFS-PriorityGreedy = 0.376 ±0.079 pp  (5.4% relative)  p=2e-06
+PriorityGreedy                 scarcity 0.8: FCFS-PriorityGreedy = 0.289 ±0.046 pp  (6.7% relative)  p=1.8e-07
+PriorityGreedy                 scarcity 0.9: FCFS-PriorityGreedy = 0.134 ±0.052 pp  (6.4% relative)  p=0.00026
+ValueDensity                   scarcity 0.5: FCFS-ValueDensity = 0.283 ±0.102 pp  (2.1% relative)  p=0.00015
+ValueDensity                   scarcity 0.6: FCFS-ValueDensity = 0.220 ±0.122 pp  (2.2% relative)  p=0.0027
+ValueDensity                   scarcity 0.7: FCFS-ValueDensity = 0.174 ±0.063 pp  (2.5% relative)  p=0.00015
+ValueDensity                   scarcity 0.8: FCFS-ValueDensity = 0.207 ±0.055 pp  (4.8% relative)  p=1.3e-05
+ValueDensity                   scarcity 0.9: FCFS-ValueDensity = 0.106 ±0.062 pp  (5.0% relative)  p=0.0037
+WeightedFairShare              scarcity 0.5: FCFS-WeightedFairShare = 1.561 ±0.213 pp  (11.4% relative)  p=4.7e-08
+WeightedFairShare              scarcity 0.6: FCFS-WeightedFairShare = 1.437 ±0.219 pp  (14.1% relative)  p=1.2e-07
+WeightedFairShare              scarcity 0.7: FCFS-WeightedFairShare = 1.140 ±0.177 pp  (16.3% relative)  p=1.5e-07
+WeightedFairShare              scarcity 0.8: FCFS-WeightedFairShare = 0.871 ±0.181 pp  (20.2% relative)  p=1.7e-06
+WeightedFairShare              scarcity 0.9: FCFS-WeightedFairShare = 0.498 ±0.147 pp  (23.7% relative)  p=3.1e-05
+WeightedFairShare_noForecast   scarcity 0.5: FCFS-WeightedFairShare_noForecast = 1.554 ±0.205 pp  (11.4% relative)  p=3.4e-08
+WeightedFairShare_noForecast   scarcity 0.6: FCFS-WeightedFairShare_noForecast = 1.433 ±0.219 pp  (14.1% relative)  p=1.3e-07
+WeightedFairShare_noForecast   scarcity 0.7: FCFS-WeightedFairShare_noForecast = 1.126 ±0.171 pp  (16.1% relative)  p=1.2e-07
+WeightedFairShare_noForecast   scarcity 0.8: FCFS-WeightedFairShare_noForecast = 0.860 ±0.178 pp  (20.0% relative)  p=1.7e-06
+WeightedFairShare_noForecast   scarcity 0.9: FCFS-WeightedFairShare_noForecast = 0.499 ±0.154 pp  (23.8% relative)  p=4.3e-05
+forecast ablation paired t-test p = 0.29990963392276715  mean diff 0.007104000000000002
+
+== log-log growth exponents (slope, R^2)
+lookup hashmap                     slope=0.11 R2=0.452
+lookup binary_search               slope=0.27 R2=0.979
+lookup linear_scan                 slope=0.93 R2=0.999
+sort merge_sort_random             slope=1.12 R2=1.000
+sort quick_sort_random             slope=1.03 R2=0.994
+sort java_timsort_random           slope=1.03 R2=0.990
+pq indexed_heap (4k-64k)               slope=1.28 R2=0.997
+pq sorted_array (4k-64k)               slope=1.90 R2=0.993
+pq unsorted_array (4k-64k)               slope=2.00 R2=1.000
+pq indexed_heap 8k-1M              slope=1.41 R2=0.998
+alloc FCFS (10k-1M)  slope=1.03 R2=0.995
+alloc PriorityGreedy (10k-1M)  slope=1.09 R2=1.000
+alloc ValueDensity (10k-1M)  slope=1.18 R2=1.000
+alloc WeightedFairShare (10k-1M)  slope=1.09 R2=0.998
+e2e submit_requests      slope=0.73 R2=0.933
+e2e allocate_batch_fairshare      slope=0.89 R2=0.974
+e2e process_online_priority      slope=0.95 R2=0.779
+event surge_incremental            slope=0.45 R2=0.767
+event surge_full_refresh           slope=0.92 R2=0.996
+event cancel_indexed_heap          slope=0.04 R2=0.013
+event cancel_plain_list            slope=1.15 R2=0.852
+event delivery_product_index       slope=0.75 R2=0.599
+event delivery_scan_all_requests   slope=0.83 R2=0.980
+lowstock treemap_index             slope=0.83 R2=0.929
+lowstock full_scan                 slope=0.92 R2=0.946
+demand ingest                      slope=0.90 R2=0.792
+demand shortage scan               slope=0.42 R2=0.657
+
+sim runtime vs records:
+      size         mean        ci95
+0    72000    55.192521   16.765726
+1   192000   206.645659   73.564915
+2   480000   593.969081  119.413043
+3  1152000  1618.705175   72.223372 slope=1.21
+
+== Speed-ups at largest size
+lookup scan/hash: 44484x at n=1000000
+lookup bin/hash: 32x at n=1000000
+lowstock: 393x at n=1000000
+surge: 499x at n=80000
+delivery: 11x at n=80000
+PQ 64k: heap 41.420178 sorted 336.85583 unsorted 1143.12807
+
+e4 quality table:
+     scarcity           strategy  fill_rate  weighted_fill  weighted_fill_ci95    jain  unserved  urgent_fulfilled
+0        0.2               FCFS        0.2         0.1999              0.0037  0.2042    0.7891            0.1860
+1        0.2     PriorityGreedy        0.2         0.3421              0.0039  0.2031    0.7902            0.9178
+2        0.2       ValueDensity        0.2         0.4553              0.0031  0.3422    0.6510            0.6258
+3        0.2  WeightedFairShare        0.2         0.3425              0.0029  0.5845    0.0000            0.0986
+4        0.4               FCFS        0.4         0.4026              0.0044  0.4031    0.5902            0.3998
+5        0.4     PriorityGreedy        0.4         0.6110              0.0040  0.4013    0.5922            1.0000
+6        0.4       ValueDensity        0.4         0.6832              0.0029  0.5231    0.4700            0.9238
+7        0.4  WeightedFairShare        0.4         0.6029              0.0031  0.7241    0.0000            0.3272
+8        0.6               FCFS        0.6         0.5980              0.0042  0.6014    0.3923            0.5920
+9        0.6     PriorityGreedy        0.6         0.8114              0.0033  0.6019    0.3912            1.0000
+10       0.6       ValueDensity        0.6         0.8472              0.0021  0.6862    0.3069            0.9982
+11       0.6  WeightedFairShare        0.6         0.8007              0.0025  0.8271    0.0000            0.6502
+12       0.8               FCFS        0.8         0.7978              0.0034  0.8011    0.1921            0.7818
+13       0.8     PriorityGreedy        0.8         0.9412              0.0015  0.8015    0.1922            1.0000
+14       0.8       ValueDensity        0.8         0.9528              0.0010  0.8489    0.1443            1.0000
+15       0.8  WeightedFairShare        0.8         0.9385              0.0012  0.9153    0.0000            0.9904
+16       1.0               FCFS        1.0         1.0000              0.0000  1.0000    0.0000            1.0000
+17       1.0     PriorityGreedy        1.0         1.0000              0.0000  1.0000    0.0000            1.0000
+18       1.0       ValueDensity        1.0         1.0000              0.0000  1.0000    0.0000            1.0000
+19       1.0  WeightedFairShare        1.0         1.0000              0.0000  1.0000    0.0000            1.0000
+
+sim_quality:
+     scarcity                        config  lost_sales_pct  lost_ci95  stockout_pct  late_pct  runtime_ms
+0        0.5                          FCFS         13.6534     3.8039        2.0707   51.3180       237.0
+1        0.5                PriorityGreedy         12.8012     3.8783        2.0314   51.2300       143.9
+2        0.5                  ValueDensity         13.3707     3.7910        2.0678   51.3210       127.9
+3        0.5             WeightedFairShare         12.0920     3.7630        1.9379   49.9087       118.7
+4        0.5  WeightedFairShare_noForecast         12.0989     3.7577        1.9444   49.9657       130.0
+5        0.6                          FCFS         10.1896     3.0926        1.4471   48.6717       110.1
+6        0.6                PriorityGreedy          9.5851     3.0890        1.4250   48.5375        94.7
+7        0.6                  ValueDensity          9.9696     3.0516        1.4281   48.6674       119.7
+8        0.6             WeightedFairShare          8.7529     2.9516        1.2706   46.7631        82.0
+9        0.6  WeightedFairShare_noForecast          8.7564     2.9574        1.2746   46.8054        52.7
+10       0.7                          FCFS          6.9763     2.3363        0.9097   43.9933        51.1
+11       0.7                PriorityGreedy          6.6005     2.3494        0.9028   43.8223        50.5
+12       0.7                  ValueDensity          6.8027     2.3432        0.8999   44.0885        51.4
+13       0.7             WeightedFairShare          5.8358     2.2243        0.7756   41.4054        51.0
+14       0.7  WeightedFairShare_noForecast          5.8506     2.2291        0.7829   41.4742        50.5
+15       0.8                          FCFS          4.3073     1.5477        0.5242   35.2256        51.0
+16       0.8                PriorityGreedy          4.0183     1.5323        0.5072   35.3494        48.6
+17       0.8                  ValueDensity          4.1002     1.5215        0.5017   35.4197        50.3
+18       0.8             WeightedFairShare          3.4361     1.3910        0.4165   33.2813        53.2
+19       0.8  WeightedFairShare_noForecast          3.4478     1.4099        0.4281   33.2806        52.3
+20       0.9                          FCFS          2.1000     0.8092        0.2633   21.0913        53.4
+21       0.9                PriorityGreedy          1.9657     0.7827        0.2576   21.1584        53.6
+22       0.9                  ValueDensity          1.9941     0.7964        0.2454   21.5525        52.3
+23       0.9             WeightedFairShare          1.6025     0.7587        0.1961   19.4843        56.9
+24       0.9  WeightedFairShare_noForecast          1.6011     0.7391        0.1972   19.8575        54.0
