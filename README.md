@@ -25,5 +25,10 @@ IntelliJ: open the folder, mark `src/main/java` as Sources Root, run `retail.app
 | `retail.test` | SelfTests |
 
 ## Documentation
-`docs/uml/*.puml` PlantUML sources (class, sequence, activity, architecture); `docs/diagrams/*.png` rendered;
-`docs/GIT_WORKFLOW.md`; `results/*.csv` raw benchmark data; `report/` figure scripts.
+| Path | Contents |
+|---|---|
+| `docs/uml_diagrams/` | UML diagrams as draw.io sources with PNG exports: class, sequence, activity, architecture |
+| `results/*.csv` | Raw benchmark data (experiments e1 to e8 and the simulation) |
+| `report/analyse.py`, `report/build_report.py` | Scripts that build the figures and statistics |
+| `report/figures/` | Report figures (data structures, algorithms, quality, scalability, simulation) |
+| `report/stats.txt` | Statistical results used in the report |
